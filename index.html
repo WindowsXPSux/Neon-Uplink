@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="dark">
+  <title>NEON UPLINK — Cross-Play VR Tactical Extraction Roguelite (Meta Quest &amp; PCVR)</title>
+  <meta name="description" content="Jack into the synthwave grid solo or in 2-player VR co-op. Drop across 5 alien worlds, fight 45 faceted foes and 5 Sector Wardens, wield 18 3-tier weapons and 22 Exo-Gadgets, and battle in 1v1 &amp; 2v2 PvP with Quest &amp; PCVR cross-play.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NEON UPLINK — Cross-Play VR Tactical Extraction Roguelite">
+  <meta property="og:description" content="1–2 player Co-Op campaign, 5 alien worlds, 18 evolving weapons, 22 Exo-Gadgets, and 1v1 &amp; 2v2 Squads PvP across Meta Quest and PCVR.">
+  <meta property="og:url" content="https://windowsxpsux.github.io/Neon-Uplink/">
+  <meta property="og:image" content="https://windowsxpsux.github.io/Neon-Uplink/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON UPLINK — Meta Quest &amp; PCVR Cross-Play VR Shooter">
+  <meta name="twitter:description" content="Solo &amp; 2-player Co-Op extraction roguelite + 1v1 &amp; 2v2 PvP across 9 random arenas.">
+  <meta name="twitter:image" content="https://windowsxpsux.github.io/Neon-Uplink/hero.jpg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      --bg: #050814;
+      --bg-elev: #0b1123;
+      --card: rgba(13, 21, 44, 0.88);
+      --card-solid: #0d152c;
+      --border: rgba(56, 232, 255, 0.22);
+      --border-strong: rgba(56, 232, 255, 0.48);
+      --text: #eef4ff;
+      --muted: #a6b6d9;
+      --cyan: #38e8ff;
+      --magenta: #ff4fd8;
+      --amber: #ffc857;
+      --emerald: #38f2a4;
+      --radius: 14px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 232, 255, 0.11), transparent 42%),
+        radial-gradient(circle at 82% 10%, rgba(255, 79, 216, 0.11), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 8, 20, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 0.4rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .nav-pill {
+      color: var(--text) !important;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(56, 232, 255, 0.1);
+    }
+
+    .nav-pill:hover {
+      background: rgba(56, 232, 255, 0.2);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background-color: #060916;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5, 8, 20, 0.56) 0%, rgba(5, 8, 20, 0.72) 55%, rgba(5, 8, 20, 0.98) 100%),
+        linear-gradient(90deg, rgba(5, 8, 20, 0.88) 0%, rgba(5, 8, 20, 0.45) 55%, rgba(5, 8, 20, 0.72) 100%),
+        url("hero.jpg") center center / cover no-repeat;
+      transform: scale(1.02);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 180px;
+      background-image:
+        linear-gradient(to right, rgba(56, 232, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to top, rgba(255, 79, 216, 0.09) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .hero-logo {
+      width: min(100%, 540px);
+      height: auto;
+      display: block;
+      margin-bottom: 1.15rem;
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.85));
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(11, 17, 35, 0.85);
+      border: 1px solid rgba(56, 232, 255, 0.35);
+      color: var(--cyan);
+    }
+
+    .badge.magenta {
+      border-color: rgba(255, 79, 216, 0.45);
+      color: #ff9de9;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      font-size: clamp(1.05rem, 1.8vw, 1.24rem);
+      color: #e4edff;
+      margin: 0 0 1.65rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover, .btn:focus-visible {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #27d7f4, #63f3ff);
+      color: #03101d;
+      box-shadow: 0 8px 24px rgba(56, 232, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(13, 21, 44, 0.88);
+      color: var(--text);
+      border-color: rgba(255, 79, 216, 0.55);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 79, 216, 0.16);
+    }
+
+    .btn-ghost {
+      background: rgba(13, 21, 44, 0.75);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .stat-card {
+      background: rgba(9, 15, 34, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Sections */
+    section {
+      padding: clamp(2.8rem, 6vw, 4.4rem) 0;
+    }
+
+    .section-alt {
+      background: rgba(10, 16, 35, 0.55);
+      border-top: 1px solid rgba(56, 232, 255, 0.12);
+      border-bottom: 1px solid rgba(56, 232, 255, 0.12);
+    }
+
+    .sec-head {
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+
+    .sec-eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--magenta);
+    }
+
+    h2 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.2;
+    }
+
+    .sec-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* World cards with accent bar */
+    .world-card {
+      border-top: 4px solid var(--world-color, var(--cyan));
+    }
+
+    .world-card .boss-name {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.84rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .shot-btn {
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card-solid);
+      color: inherit;
+      text-align: left;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .shot-btn:hover, .shot-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      outline: none;
+    }
+
+    .shot-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-cap {
+      padding: 0.85rem 1rem;
+    }
+
+    .shot-cap strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .shot-cap span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Spec lists */
+    .spec-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .spec-list li + li {
+      margin-top: 0.45rem;
+    }
+
+    .spec-list strong {
+      color: var(--text);
+    }
+
+    /* Lightbox Dialog */
+    dialog#lightbox {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: #070d1e;
+      color: var(--text);
+      padding: 0;
+      max-width: min(94vw, 1080px);
+      width: 100%;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    dialog#lightbox::backdrop {
+      background: rgba(3, 5, 14, 0.84);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lightbox-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .lightbox-close {
+      background: rgba(56, 232, 255, 0.14);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #03060f;
+    }
+
+    .lightbox-caption {
+      padding: 0.75rem 1.1rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 0;
+      background: #040711;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3, .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .stats-bar,
+      .grid-5,
+      .grid-3,
+      .grid-2,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top">
+        <img src="favicon.png" alt="NEON UPLINK emblem">
+        <span>NEON UPLINK</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#worlds">5 Worlds</a>
+        <a href="#modes">Modes &amp; PvP</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#specs">Specs</a>
+        <a class="nav-pill" href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <img class="hero-logo" src="logo.png" alt="NEON UPLINK">
+        <div class="badge-row">
+          <span class="badge">Meta Quest 2 / Pro / 3 / 3S</span>
+          <span class="badge">PCVR &middot; Quest Link / Rift</span>
+          <span class="badge magenta">Full Quest &harr; PCVR Cross-Play</span>
+          <span class="badge">1&ndash;4 Players &middot; Co-Op &amp; PvP</span>
+        </div>
+        <p class="hero-copy">
+          Jack into the synthwave grid solo or with a squadmate. Drop from the Quantum Warp Gate Hub across five
+          faceted alien worlds, evolve 18 three-tier weapons and 22 Exo-Gadgets, overthrow colossal Sector Wardens, and
+          square off in Ranked 1v1 &amp; 2v2 Proving Grounds.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#gallery">View Gameplay Screenshots</a>
+          <a class="btn btn-secondary" href="#modes">Explore Co-Op &amp; 2v2 PvP</a>
+          <a class="btn btn-ghost" href="mailto:WindowsXPSux@gmail.com?subject=NEON%20UPLINK%20Inquiry">Contact Studio</a>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-card">
+            <span class="stat-num">5 Worlds &middot; 20 Maps</span>
+            <span class="stat-label">Dedicated Outpost, Signal Relay, Convoy &amp; Warden arenas per planet</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">18 Guns &middot; 54 Models</span>
+            <span class="stat-label">Mk.I Base &rarr; Mk.II Tactical &rarr; Mk.III Apex [EVO] live evolutions</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">22 Exo-Gadgets</span>
+            <span class="stat-label">Shoulder Turrets, Plasma Mortars, Chrono-Stasis, Holo-Decoys &amp; more</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">1v1 &amp; 2v2 PvP</span>
+            <span class="stat-label">Ranked RP, DBNO Squad Revives, Bot Sparring &amp; 9-Arena Random Rotation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow">Core Tactical Sandbox</p>
+          <h2>Built From the Ground Up for Cooperative &amp; Competitive VR</h2>
+          <p class="sec-desc">
+            Physical manual reloads, diegetic ammo readouts on every weapon, and seamless cross-play between standalone
+            Meta Quest and PCVR headsets.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">2-Player Co-Op</span>
+            <h3>4-Digit Squad Uplink Cross-Play</h3>
+            <p>
+              Enter a 4-digit Squad Uplink code on the Hub keypad (or quick-join) to pair up between Meta Quest and
+              PCVR. Rescue downed allies with a 3D SOS beacon and nano-tether revive, and unleash shared L3+R3 System
+              Overload surges.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">1v1 &amp; 2v2 Squads</span>
+            <h3>Orbital Proving Grounds PvP</h3>
+            <p>
+              Queue solo, with a pre-made Hub Co-Op duo, via 4-digit Private Arena code, or warm up against tiered
+              Holo-Rival bots. Features 2v2 DBNO &amp; 2.5s grip revives, Signal Drops, closing containment rings, and a
+              non-repeating 9-arena random rotation.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Arsenal Progression</span>
+            <h3>18 Weapons With 3-Tier Visual Morphs</h3>
+            <p>
+              From Pulse Carbines and Viper SMGs to Longbow Rails and Cryo Beamers, upgrade weapons mid-run to morph
+              from Mk.I Base to Mk.II Tactical Heavy and Rank-5 Apex [EVO] frames—then stack permanent Armory
+              Overclock prestige.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Modular Builds</span>
+            <h3>22 Bespoke Active &amp; Escort Gadgets</h3>
+            <p>
+              Deploy orbital sawblades, reflector drones, acid grenades, laser tripwires, shoulder micro-turrets, nanomedic
+              drones, and plasma mortars across three non-stacking escort hardpoints.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Operative Suits</span>
+            <h3>4 Distinct Exo-Suit Classes</h3>
+            <p>
+              Swap between <strong>Striker</strong> (assault specialist), <strong>Titan</strong> (heavy juggernaut &amp;
+              Plasma Battle-Axe), <strong>Phantom</strong> (high-mobility cyber-assassin), and
+              <strong>Technomancer</strong> (exo-engineer) in the Hub Suit Bay.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">90 Hz VR Comfort</span>
+            <h3>Diegetic UI &amp; Visor Customization</h3>
+            <p>
+              Every panel lives natively in 3D space with laser haptics and mipmapped clarity. Customize your Visor HUD
+              scale, depth, vignette, snap/smooth turning, and audio mix live from the Hub or Pause Menu.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="worlds" class="section-alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow">5 Alien Sectors</p>
+          <h2>Drop Across Five Low-Poly Synthwave Worlds</h2>
+          <p class="sec-desc">
+            Every planet brings its own enemy faction, 3D weather spectacle, planetary hazards, and a dedicated Act 4
+            Warden Showdown containment arena.
+          </p>
+        </div>
+
+        <div class="grid-5">
+          <article class="card world-card" style="--world-color: #38f2a4;">
+            <span class="card-tag">Sector 1 &middot; Biolume</span>
+            <h3>Kepler-442b</h3>
+            <p>Nocturnal megafauna jungles, radiant spore canopies, and swarming BriarBrood flyers and rushers.</p>
+            <div class="boss-name">Warden: Crownmaw</div>
+          </article>
+
+          <article class="card world-card" style="--world-color: #5ee6ff;">
+            <span class="card-tag">Sector 2 &middot; Cryo Eclipse</span>
+            <h3>Vectra-9</h3>
+            <p>Frozen prism ridges, crystal blizzards, and laser-wielding PrismChoir sentinels.</p>
+            <div class="boss-name">Warden: Cathedral</div>
+          </article>
+
+          <article class="card world-card" style="--world-color: #ffc857;">
+            <span class="card-tag">Sector 3 &middot; Twin-Sun</span>
+            <h3>Helios-X</h3>
+            <p>Solar-flare canyons, scorched monolith ruins, and Dune Reclaimer ambushers &amp; armored APCs.</p>
+            <div class="boss-name">Warden: Dune Harvester</div>
+          </article>
+
+          <article class="card world-card" style="--world-color: #c86bff;">
+            <span class="card-tag">Sector 4 &middot; Necrotic Bog</span>
+            <h3>Noxis-7</h3>
+            <p>Corrosive fungal trenches, spore blimps, acid miasma clouds, and Sporebound horrors.</p>
+            <div class="boss-name">Warden: Mother Vessel</div>
+          </article>
+
+          <article class="card world-card" style="--world-color: #ff5b4f;">
+            <span class="card-tag">Sector 5 &middot; Caldera</span>
+            <h3>Vulcan-Omega</h3>
+            <p>Molten foundry spires, cinder meteor storms, magma fissures, and CinderFoundry juggernauts.</p>
+            <div class="boss-name">Warden: Worldbreaker</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="modes">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow">Endgame &amp; Competition</p>
+          <h2>High-Replayability PvE Missions &amp; Competitive PvP</h2>
+          <p class="sec-desc">
+            Climb from Threat Level 1 through Heat 10, chase weekly mutator high scores, or test your custom PvP Rig in
+            1v1 and 2v2 Ranked play.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-tag">PvE Campaign &amp; Special Ops</span>
+            <h3>Campaign Acts, Heat 1&ndash;10, Endless &amp; Weekly Mutators</h3>
+            <ul class="spec-list">
+              <li><strong>4 Campaign Acts per World:</strong> <em>Outpost Survival</em>, any-order <em>Signal Relays</em>, armored <em>Hover-APC Convoy Escort</em>, and multi-phase <em>Warden Boss Showdowns</em>.</li>
+              <li><strong>Special Ops &amp; Endgame:</strong> <em>Reactor Sabotage</em>, <em>Elite Hunt</em>, <em>Boss Rush</em>, escalating <em>Endless Siege</em>, and rotating <em>Weekly Mutators</em>.</li>
+              <li><strong>Permanent Progression:</strong> Invest Salvage &amp; Research on the Operations Hub Armory and Signal Lab walls, with 41 Meta Horizon Achievements to unlock.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">1v1 &amp; 2v2 Proving Grounds</span>
+            <h3>Fair Ranked Duels, Squads &amp; 12 Meta Leaderboards</h3>
+            <ul class="spec-list">
+              <li><strong>Balanced Competition:</strong> Neutral HP/Shield baseline, 3-slot 25%-scaled PvP Armory Rigs, Round-1 Armory Kiosk, between-round drafts, and transparent rival intel.</li>
+              <li><strong>2v2 Squad Dynamics:</strong> Team-only live voice chat during combat, 15s bleedout with 2.5s grip revives, Holo-Ally/Rival bot sparring, and solo-queue quitter loss forgiveness.</li>
+              <li><strong>Meta Horizon Hall of Fame:</strong> 4-tab Hub Leaderboard Wall tracking Campaign, Weekly, 1v1 RP/Wins/Streak, and 2v2 RP/Wins/Streak across 12 live boards.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow">In-Engine Captures</p>
+          <h2>Inside NEON UPLINK</h2>
+          <p class="sec-desc">Click any screenshot to inspect full-size.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="shot-btn" type="button" data-full="shot-hub.jpg" data-title="Operations Hub — Quantum Warp Gate" data-caption="Gear up, invite your squadmate, browse the 3D Armory walls, and step onto the Quantum Warp Gate to launch.">
+            <img src="shot-hub.jpg" alt="Operations Hub Quantum Warp Gate launch bay">
+            <div class="shot-cap">
+              <strong>Operations Hub Warp Bay</strong>
+              <span>Diegetic loadout walls, Holotable, &amp; Quantum Warp Gate</span>
+            </div>
+          </button>
+
+          <button class="shot-btn" type="button" data-full="shot-sector1.jpg" data-title="Sector 1: Kepler-442b — Outpost Survival" data-caption="Fend off bioluminescent BriarBrood flyers and rushers beneath glowing alien megafauna.">
+            <img src="shot-sector1.jpg" alt="Sector 1 Kepler-442b nocturnal biolume jungle combat">
+            <div class="shot-cap">
+              <strong>Sector 1: Kepler-442b</strong>
+              <span>Outpost Survival vs. BriarBrood swarm</span>
+            </div>
+          </button>
+
+          <button class="shot-btn" type="button" data-full="shot-sector2.jpg" data-title="Sector 2: Vectra-9 — Signal Relays" data-caption="Upload Signal Relays in any order while shattering Siphon Drones and defending the capture perimeter.">
+            <img src="shot-sector2.jpg" alt="Sector 2 Vectra-9 cryo crystal Signal Relay mission">
+            <div class="shot-cap">
+              <strong>Sector 2: Vectra-9</strong>
+              <span>Cryo crystal fields &amp; Signal Relay uplinks</span>
+            </div>
+          </button>
+
+          <button class="shot-btn" type="button" data-full="shot-sector3.jpg" data-title="Sector 3: Helios-X — Hover-APC Convoy" data-caption="Escort the Hover-APC through twin-sun desert canyons before facing the Dune Harvester.">
+            <img src="shot-sector3.jpg" alt="Sector 3 Helios-X sunset desert Convoy Escort">
+            <div class="shot-cap">
+              <strong>Sector 3: Helios-X</strong>
+              <span>Twin-sun canyons &amp; armored Convoy defense</span>
+            </div>
+          </button>
+
+          <button class="shot-btn" type="button" data-full="shot-boss.jpg" data-title="Sector 5: Vulcan-Omega — Worldbreaker Warden" data-caption="Confront colossal multi-phase Sector Wardens inside sculpted volcanic caldera containment domes.">
+            <img src="shot-boss.jpg" alt="Sector 5 Vulcan-Omega Worldbreaker boss fight">
+            <div class="shot-cap">
+              <strong>Sector 5: Worldbreaker</strong>
+              <span>Act 4 Warden Showdown in Vulcan-Omega</span>
+            </div>
+          </button>
+
+          <button class="shot-btn" type="button" data-full="shot-pvp.jpg" data-title="Orbital Proving Grounds — 2v2 Squads PvP" data-caption="Fight alongside your co-op teammate or Holo-Ally with live partner telemetry and 9 random PvP arenas.">
+            <img src="shot-pvp.jpg" alt="2v2 Squads PvP live combat in Eclipse arena with teammate HUD">
+            <div class="shot-cap">
+              <strong>2v2 Squads PvP</strong>
+              <span>9 random arenas, DBNO revives &amp; Holo-Rival sparring</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-eyebrow">Platform Support &amp; Specs</p>
+          <h2>Synchronized Quest &amp; PCVR Release (v0.2.75)</h2>
+          <p class="sec-desc">
+            Built in Unreal Engine 5.9 with platform-isolated Quest 90 Hz tuning and full desktop lighting fidelity on
+            PCVR.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-tag">Standalone VR</span>
+            <h3>Meta Quest (Horizon OS)</h3>
+            <ul class="spec-list">
+              <li><strong>Headsets:</strong> Meta Quest 2, Meta Quest Pro, Meta Quest 3, Meta Quest 3S</li>
+              <li><strong>Play Modes:</strong> Sitting, Standing, &amp; Roomscale (<code>LocalFloor</code>)</li>
+              <li><strong>Tracking &amp; Input:</strong> 6DoF Touch / Touch Plus / Touch Pro controllers</li>
+              <li><strong>Network &amp; Voice:</strong> Cross-play via EOS P2P / LAN; optional live teammate voice chat</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">PCVR</span>
+            <h3>Meta Quest Link &amp; Rift (Win64 OpenXR)</h3>
+            <ul class="spec-list">
+              <li><strong>Runtimes:</strong> Meta Quest Link / Air Link (Quest 2, Pro, 3, 3S) &amp; Rift S</li>
+              <li><strong>Fidelity:</strong> Full desktop lighting, shadows, VFX density &amp; high-DPI 3D UI</li>
+              <li><strong>Comfort Rating:</strong> Moderate (vignette, snap/smooth turn, seated/standing support)</li>
+              <li><strong>Platform Services:</strong> Meta Horizon usernames, 41 Achievements &amp; 12 Leaderboards</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>&copy; 2026 <strong>Neon Uplink Studio</strong> &middot; Build <code>v0.2.75</code></div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html#data-deletion">Data Deletion</a>
+        <a href="mailto:WindowsXPSux@gmail.com">WindowsXPSux@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-top">
+      <span id="lightbox-title" class="lightbox-title">Screenshot Preview</span>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close screenshot preview">Close</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbTitle = document.getElementById("lightbox-title");
+    const lbCaption = document.getElementById("lightbox-caption");
+    const lbClose = document.getElementById("lightbox-close");
+
+    document.querySelectorAll(".shot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lbImg.src = btn.dataset.full || "";
+        lbImg.alt = btn.dataset.title || "NEON UPLINK screenshot";
+        lbTitle.textContent = btn.dataset.title || "Screenshot";
+        lbCaption.textContent = btn.dataset.caption || "";
+        dialog.showModal();
+      });
+    });
+
+    lbClose.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  </script>
+</body>
+</html>
