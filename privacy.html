@@ -1,341 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="index, follow">
-  <meta name="color-scheme" content="dark light">
-  <title>Privacy Policy — NEON UPLINK &amp; NEON UPLINK PCVR</title>
-  <meta name="description" content="Official Privacy Policy and Data Deletion Policy for NEON UPLINK (Meta Quest) and NEON UPLINK PCVR (Meta Quest Link / Rift) by Neon Uplink Studio.">
-  <style>
-    :root {
-      --bg: #080c17;
-      --surface: #0f1629;
-      --surface-alt: #141d36;
-      --border: #253459;
-      --text: #e8eefc;
-      --muted: #a6b4d4;
-      --accent: #38e8ff;
-      --accent-2: #ff4fd8;
-      --radius: 12px;
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f5f7fb;
-        --surface: #ffffff;
-        --surface-alt: #eef2fa;
-        --border: #d4dce9;
-        --text: #101728;
-        --muted: #4b5875;
-        --accent: #006b99;
-        --accent-2: #a0147d;
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
-      line-height: 1.65;
-      background-color: var(--bg);
-      color: var(--text);
-      padding: clamp(1rem, 3vw, 2.5rem);
-    }
-
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: clamp(1.25rem, 3vw, 2rem);
-      margin-bottom: 1.5rem;
-    }
-
-    .eyebrow {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 0.4rem;
-    }
-
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
-      line-height: 1.2;
-    }
-
-    .meta {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    main {
-      display: grid;
-      gap: 1.15rem;
-    }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(1.15rem, 2.5vw, 1.75rem);
-    }
-
-    h2 {
-      margin: 0 0 0.75rem;
-      font-size: 1.22rem;
-      color: var(--accent);
-    }
-
-    h3 {
-      margin: 1rem 0 0.4rem;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    p {
-      margin: 0 0 0.75rem;
-    }
-
-    p:last-child,
-    ul:last-child,
-    ol:last-child {
-      margin-bottom: 0;
-    }
-
-    ul, ol {
-      margin: 0.4rem 0 0.75rem;
-      padding-left: 1.35rem;
-    }
-
-    li + li {
-      margin-top: 0.4rem;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9em;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 0.1em 0.35em;
-    }
-
-    .callout {
-      background: var(--surface-alt);
-      border-left: 4px solid var(--accent-2);
-      border-radius: 6px;
-      padding: 0.9rem 1rem;
-      margin-top: 0.75rem;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    footer {
-      margin-top: 1.75rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>NEON UPLINK privacy policy · Pen Pen Labs</title>
+<style>
+:root{color-scheme:dark;--ink:#eef5ff;--accent:#6ff4eb;--dim:#b6c6dd}
+*{box-sizing:border-box}
+body{background:#08101e;color:var(--ink);font:17px/1.65 system-ui,sans-serif;margin:0}
+main{max-width:51rem;margin:auto;padding:clamp(1rem,4vw,2.8rem)}
+header{padding:2.2rem 0 1.2rem}
+header p:first-child{color:var(--accent);font-size:.8rem;letter-spacing:.12em;font-weight:750}
+h1,h2{line-height:1.15;letter-spacing:-.025em}
+h1{font-size:clamp(2.1rem,6vw,3.5rem);margin:.4em 0}
+h2{color:var(--accent);font-size:1.4rem;margin:0 0 1rem}
+p{margin:.5rem 0 1rem}p:last-child{margin-bottom:0}
+a{color:var(--accent);overflow-wrap:anywhere;text-underline-offset:.18em}
+section{border-top:1px solid #2e415b;padding:1.6rem 0}
+nav{display:flex;gap:.5rem 1.5rem;flex-wrap:wrap}
+li{margin:.5rem 0}footer{color:var(--dim);font-size:.92rem}
+@media print{body,aside{background:white;color:black}a,h2,footer,header p:first-child{color:#16455c}h2{break-after:avoid}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <p class="eyebrow">Neon Uplink Studio &middot; Legal &amp; Compliance</p>
-      <h1>Privacy Policy — NEON UPLINK &amp; NEON UPLINK PCVR</h1>
-      <p class="meta">
-        <strong>Effective Date:</strong> December 18, 2026 &nbsp;|&nbsp;
-        <strong>Last Updated:</strong> December 18, 2026 &nbsp;|&nbsp;
-        <strong>Platforms:</strong> Meta Quest (Horizon OS) &amp; PCVR (Meta Quest Link / Rift)
-      </p>
-    </header>
+<main>
 
-    <main>
-      <section id="overview">
-        <h2>1. Overview &amp; Scope</h2>
-        <p>
-          This Privacy Policy explains how <strong>Neon Uplink Studio</strong> (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or
-          &ldquo;Developer&rdquo;) collects, uses, processes, and protects information when you play
-          <strong>NEON UPLINK</strong> (Meta Quest) or <strong>NEON UPLINK PCVR</strong> (Meta Quest Link / Rift)
-          (together, the &ldquo;Game&rdquo;).
-        </p>
-        <p>
-          We design the Game to respect player privacy: we do <strong>not</strong> operate external developer
-          player-tracking databases, we do <strong>not</strong> show third-party advertisements, and we do
-          <strong>not</strong> sell, rent, or trade user data to advertisers or data brokers.
-        </p>
-      </section>
+<header>
+<p>PEN PEN LABS &nbsp; / &nbsp; UPDATED DECEMBER 22, 2026</p>
+<h1>NEON UPLINK privacy policy</h1>
+<p>Buckleyllc, operating as Pen Pen Labs, publishes NEON UPLINK and is responsible for the player data described here. WindowsXPSux develops the game. This policy covers NEON UPLINK on standalone Meta Quest and the shared features of NEON UPLINK PCVR. The features you see depend on the version, platform and account you use.</p>
+<nav><a href="#young-players">For families</a><a href="#data-deletion">Request deletion</a><a href="#contact">Contact us</a></nav>
+</header>
+<section id="young-players">
+<h2>For young players and families</h2>
+<p>NEON UPLINK is a mixed-age game. On supported Quest devices this includes players aged 10–12 using eligible parent-managed accounts, as well as teens and adults. Regional age limits apply. The game is not for children under 10.</p>
+<p>Playing with other people can reveal your game name, in-game actions and, when the microphone is on, your voice. Other players may be people you do not know. Do not share your real name, address, school or other private information in voice chat. Families can turn off microphone access in device settings.</p>
+<p>Meta may limit friends information for younger accounts. The standalone Quest privacy update requests an age category from Meta when the game starts and retries when needed. The game uses that response to decide which features are available. It does not ask for a birth date or save the age category to disk.</p>
+<p>In that update, only a teen or adult result enables multiplayer, squad voice, account callsigns, platform rankings and achievements. For a child account, while the check is pending or if it fails, the game keeps these features off. Solo gameplay and local progress remain available subject to the normal ownership check. The age check is separate from microphone permission.</p>
+<p><strong>Earlier versions.</strong> Versions through 0.2.88 do not include this in-game age check. Do not rely on these versions to restrict social features. For younger players, use solo play, keep microphone access off and use platform supervision controls. A parent or guardian can contact us to ask what information we hold about their child and to request access, correction or deletion. Please do not send a child’s password, identity documents or login codes.</p>
 
-      <section id="meta-platform-data">
-        <h2>2. Meta Horizon Platform Data &amp; Features Used</h2>
-        <p>
-          When launched through the Meta Horizon platform (Quest or PCVR Rift), the Game accesses only the following
-          Meta Platform SDK features strictly necessary to deliver platform entitlements, social identity,
-          achievements, leaderboards, and cooperative multiplayer:
-        </p>
-        <ul>
-          <li>
-            <strong>User ID (<code>USER_ID</code>):</strong> Used strictly in-memory during active gameplay sessions to
-            verify your Meta app entitlement (<code>OvrPlatform_Entitlement_GetIsViewerEntitled</code>), synchronize
-            Meta Horizon Achievements, submit and highlight your rank on Meta Horizon Leaderboards, and uniquely
-            distinguish connected players inside active 2-player Co-Op and 1v1 / 2v2 PvP matches. Your Meta User ID
-            is never uploaded to any external developer-hosted server or merged with offline personal information.
-          </li>
-          <li>
-            <strong>User Profile (<code>USER_PROFILE</code> &mdash; Display Name / Oculus ID):</strong> Used strictly
-            in-memory to display your Meta Horizon username/callsign inside in-game diegetic UI (Operations Hub Squad
-            Uplink terminal, Launch and Extraction Pads, 3D overhead teammate and PvP nameplates, Visor HUD partner
-            and SOS alerts, Hall of Fame Leaderboard Wall, and post-match Results/Debrief boards). During active
-            multiplayer sessions, your display name is transiently shared peer-to-peer with match participants so players
-            can identify teammates and opponents. If unavailable, the Game falls back to a generic callsign
-            (e.g., <code>OPERATIVE</code>).
-          </li>
-          <li>
-            <strong>Entitlements, Achievements &amp; Leaderboards:</strong> Used solely to verify store ownership and
-            sync campaign/PvP achievements and leaderboard entries (Campaign, Weekly, 1v1 Ranked, and 2v2 Ranked
-            boards) directly through Meta&rsquo;s official Horizon Platform services.
-          </li>
-        </ul>
-      </section>
+</section>
+<section id="meta">
+<h2>Meta account information and leaderboards</h2>
+<p><strong>Access to the game.</strong> We ask Meta whether your account is entitled to play. Separately, the game requests your signed-in Meta profile and an identifier specific to this app. The game compares that identifier with leaderboard entries to recognize and highlight your score.</p>
+<p><strong>Your callsign.</strong> The game uses your Meta display name or, if unavailable, your Oculus username. It cleans and shortens the name to a maximum of 18 characters. If a name is unavailable, the game uses a generic label. The game does not use your profile photo for this feature.</p>
+<p><strong>Other players.</strong> Through version 0.2.88, the game automatically sends an available callsign to the multiplayer host for display to participants. In builds with the new Privacy menu, a generic operative number is the default. Eligible players can choose Share My Name under Pause → Comfort &amp; Accessibility → Privacy. This sends the callsign to the host and other players in matches for this game session. Choose Hide My Name to stop sharing or quit the game to reset the choice. This cannot undo what others already saw. The game keeps a local record of the choice, notice version and time without a name or account ID. It may appear in the squad terminal, above characters, on the mission display and in match results. This lets players identify teammates and opponents in co-op, 1v1 and 2v2.</p>
+<p><strong>Scores and friends.</strong> Separately from the match name setting, the game submits scores and achievement progress to Meta for eligible accounts. Global rankings can show your callsign, rank and score to other players. When the Friends filter is active, the game asks Meta for leaderboard results limited to eligible friends. It displays leading scores and your standing when available. We do not download a separate address book or use the Friends filter to send invitations.</p>
+<p>The game keeps the signed-in identifier, callsign and recent leaderboard results in memory. It saves your personal bests and achievement progress locally. Meta manages its account records, rankings and achievements separately. An older optional cross-save feature is described below.</p>
+</section>
+<section id="multiplayer">
+<h2>Online play and voice chat</h2>
+<p>For internet multiplayer we use Epic Online Services (EOS). EOS Connect uses a device-based login and service identifiers to connect players without a separate Epic account sign-in. EOS processes connection information, including network addresses and session identifiers. We use lobbies, squad codes, game mode, build and match information to find and join games. The squad invite interface uses EOS where available. Players can also share a squad code themselves. Local network games communicate with other devices on that network.</p>
+<p>During a match, the host and connected players exchange game information such as character movement, equipment, health, scores and team status to keep play synchronized. Headset and controller input drives the view and game actions.</p>
+<p>Eligible squads can use voice chat in co-op and 2v2. Quest asks for microphone permission. Voice travels over EOS real-time communications or the local network so teammates can hear you. Squad voice is disabled for 1v1. You can mute your microphone or teammate audio and revoke microphone permission in Quest settings. Pen Pen Labs does not record or archive voice chat. Other people who hear you may remember or record what you say.</p>
+</section>
+<section id="storage">
+<h2>Progress, diagnostics and support</h2>
+<p>Your device stores campaign progress, unlocks, settings, personal scores and a separate PvP record. The game also writes a local run log with information such as time, build, mission, class, duration, combat statistics and rewards. These records help track performance and gameplay balance.</p>
+<p>If you submit feedback, the game can save a local report containing your rating, category, preset feedback, ticket number, build, map, network mode, frame rate and recent match statistics. Some versions include an optional Share Telemetry setting, off by default. The current Quest configuration has no remote destination for feedback reports or run statistics. Builds with the new Privacy menu show Stats Local Only when no destination is configured. The local run log is written independently of the sharing setting.</p>
+<p>If you email support, we receive your email address and what you send so we can respond, investigate the issue and handle privacy requests. We do not sell player data or use it for targeted advertising.</p>
+</section>
+<section id="legacy-saves">
+<h2>Older versions with optional cross-save</h2>
+<p>Some earlier versions let players transfer progress between Quest and PCVR. When a player used that feature, the game sent a Meta app-specific user ID, a temporary proof of login and the platform to a service hosted on Supabase. The service checked the proof with Meta and obtained an identifier shared across our organization’s apps to connect the two versions. A saved record could contain that identifier, the save slot, platform, revision, update time and game progress.</p>
+<p>We removed the cross-save controls in version 0.2.84. On December 22, 2026, we disabled the service and deleted the remaining test save. The active save table is empty. Older clients can no longer read or upload saves through this service. A request to the retired address can still generate infrastructure logs. Provider logs and backup copies may remain until they expire under the provider’s retention schedules. Contact us with any questions about an earlier save.</p>
+</section>
+<section id="retention">
+<h2>How long information is kept</h2>
+<p>In-memory profile and leaderboard information can remain available while the game is running. Local saves, run logs and feedback files can remain on your device until erased or app storage is cleared. Local privacy choices remain on the device until app data is cleared. We keep support correspondence as needed to address your request and any related legal obligations. Information held by Meta or Epic for their own services is subject to their respective policies. Contact us about information our providers process on our behalf.</p>
 
-      <section id="microphone-and-voice">
-        <h2>3. Microphone Permission (<code>android.permission.RECORD_AUDIO</code>) &amp; Voice Chat</h2>
-        <p>
-          The Game requests access to your headset or PC microphone strictly to enable optional, real-time teammate
-          voice chat during 2-player Co-Op missions and 2v2 Squads PvP matches:
-        </p>
-        <ul>
-          <li>
-            <strong>When Requested:</strong> On Meta Quest, microphone permission is only requested at runtime when you
-            actively host or join a multiplayer session&mdash;never during solo launch.
-          </li>
-          <li>
-            <strong>Live Streaming Only &mdash; Zero Recording:</strong> Voice audio is streamed transiently between
-            eligible teammates in real time via Epic Online Services (EOS) RTC (for internet cross-play) or local
-            LAN sockets. Voice audio is <strong>never recorded, archived, or stored</strong> by Neon Uplink Studio.
-          </li>
-          <li>
-            <strong>Player Controls &amp; Safety:</strong> Voice transmission is disabled in solo play and 1v1 duels,
-            automatically mutes when your VR headset or application loses focus, and can be muted at any time (both
-            your own microphone and teammate voice audio) in the Comfort Terminal and Pause Menu. Declining microphone
-            access does not prevent you from playing the entire Game.
-          </li>
-        </ul>
-      </section>
-
-      <section id="multiplayer-and-storage">
-        <h2>4. Online Matchmaking, Third-Party Infrastructure &amp; Save Data</h2>
-        <ul>
-          <li>
-            <strong>Multiplayer Networking (Epic Online Services &amp; LAN):</strong> Cross-play Co-Op and PvP lobbies
-            (Quest &harr; PCVR) use <strong>Epic Online Services (EOS)</strong> lobbies, peer-to-peer NAT traversal,
-            and real-time voice routing solely to establish active session connections using transient session metadata
-            (such as lobby codes, game mode, map, and connection identifiers). Epic Games processes transient network
-            routing data in accordance with the Epic Games Privacy Policy.
-          </li>
-          <li>
-            <strong>Local Save Data &amp; Platform Cloud Backup:</strong> Your campaign unlocks, weapon mastery, PvP
-            rank records, and comfort settings are stored locally on your device as save files and, where enabled by
-            your Meta Quest or PC system settings, synced through Meta&rsquo;s built-in platform cloud backup.
-          </li>
-          <li>
-            <strong>No Behavioral Analytics or Ad SDKs:</strong> The Game contains no third-party advertising SDKs,
-            crash-telemetry ad trackers, or external user-profiling tools.
-          </li>
-        </ul>
-      </section>
-
-      <section id="data-retention">
-        <h2>5. Data Retention &amp; Security</h2>
-        <p>
-          Neon Uplink Studio does not maintain external servers or persistent databases containing Meta
-          <code>USER_ID</code>, <code>USER_PROFILE</code>, or voice recordings. Meta Platform SDK profile identifiers
-          and multiplayer peer state remain in volatile memory only during your active play session and are discarded
-          when you exit the Game or leave a match.
-        </p>
-      </section>
-
-      <section id="data-deletion">
-        <h2>6. Your Rights &amp; Data Deletion Instructions</h2>
-        <p>
-          You remain in full control of your gameplay data at all times and may delete or revoke access to your data
-          using any of the following methods:
-        </p>
-        <ol>
-          <li>
-            <strong>In-Game Profile Wipe:</strong> Use the two-step Profile Slot Erase control on the Operations Hub
-            save slot panel to permanently erase local progression, mastery, and settings slots.
-          </li>
-          <li>
-            <strong>Device &amp; Permission Removal:</strong> Uninstall NEON UPLINK / NEON UPLINK PCVR (or clear app
-            storage in Meta Quest Settings), and revoke Microphone permissions at any time in Meta Horizon OS
-            Settings &rarr; Privacy &amp; Permissions.
-          </li>
-          <li>
-            <strong>Meta Horizon Account Data:</strong> Manage your Meta account profile visibility, cloud backups,
-            and leaderboard/achievement privacy via your Meta Account Center and Horizon privacy settings.
-          </li>
-          <li>
-            <strong>Direct Deletion Request via Email:</strong> Email
-            <a href="mailto:WindowsXPSux@gmail.com">WindowsXPSux@gmail.com</a> with the subject line
-            <code>NEON UPLINK Data Deletion Request</code> and include your Meta Horizon display name or inquiry
-            details. Because we do not operate external user databases, we will confirm within <strong>30 days</strong>
-            that no developer-hosted personal data exists and assist with any local or support records.
-          </li>
-        </ol>
-      </section>
-
-      <section id="children">
-        <h2>7. Children&rsquo;s Privacy</h2>
-        <p>
-          NEON UPLINK and NEON UPLINK PCVR are intended for audiences permitted under Meta Horizon platform age
-          policies and are not directed to children under 13 (or the applicable age of digital consent in your
-          jurisdiction). We do not knowingly collect personal information directly from children.
-        </p>
-      </section>
-
-      <section id="changes">
-        <h2>8. Changes to This Policy</h2>
-        <p>
-          If our data practices change in future updates (for example, adding optional dedicated servers or new
-          platform features), we will update this page and its &ldquo;Last Updated&rdquo; date before deploying
-          those changes.
-        </p>
-      </section>
-
-      <section id="contact">
-        <h2>9. Contact Information</h2>
-        <p>
-          If you have any questions about this Privacy Policy, VRC compliance, or how data is handled in
-          <strong>NEON UPLINK</strong> or <strong>NEON UPLINK PCVR</strong>, please contact:
-        </p>
-        <div class="callout">
-          <strong>Neon Uplink Studio</strong><br>
-          Email: <a href="mailto:WindowsXPSux@gmail.com">WindowsXPSux@gmail.com</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      &copy; 2026 Neon Uplink Studio. All rights reserved.
-    </footer>
-  </div>
+</section>
+<section id="data-deletion">
+<h2>How to request access, correction or deletion</h2>
+<p>Any player, or a parent or guardian acting for a child, can request help free of charge from any region. Email <a href="mailto:WindowsXPSux@gmail.com?subject=NEON%20UPLINK%20Data%20Deletion%20Request">WindowsXPSux@gmail.com</a> with the subject <strong>NEON UPLINK Data Deletion Request</strong> or describe the correction or access you want. Identify the platform and whether your request concerns an older cross-save, support messages or another record. Never send passwords, security codes or login proofs.</p>
+<p>We may ask for the minimum information needed to verify the request and find the right record. We will address verified requests without undue delay, including requests involving providers acting for us. If we cannot fulfill part of a request, we will explain why. For example, we cannot remotely erase a file stored only on your headset.</p>
+<ul>
+<li>On newer builds, open the pause menu in the Operations Hub, select Controls, then Reset Progress and confirm only if you want to erase local campaign progress. Older versions may show individual save slots instead.</li>
+<li>A campaign reset does not erase every record. Separate PvP progress, local logs and platform records may remain. To remove local app data, clear app storage on the device. Doing this can permanently erase your progress.</li>
+<li>For your Meta profile and information Meta manages independently, use your Meta account settings or Meta support. You can still contact us for help with any data we control.</li>
+</ul>
+</section>
+<section id="contact">
+<h2>Contact Pen Pen Labs</h2>
+<p>For privacy questions about NEON UPLINK, email <a href="mailto:WindowsXPSux@gmail.com">WindowsXPSux@gmail.com</a>. We will update this page when our practices change. For the platforms’ own practices, see the <a href="https://www.meta.com/privacy/policy/">Meta privacy policy</a> and the <a href="https://www.epicgames.com/site/en-US/privacypolicy">Epic Games privacy policy</a>.</p>
+</section>
+<footer>NEON UPLINK · Pen Pen Labs · Developed by WindowsXPSux</footer>
+</main>
 </body>
 </html>
