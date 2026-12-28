@@ -32,7 +32,7 @@ li{margin:.5rem 0}footer{color:var(--dim);font-size:.92rem}
 <main>
 
 <header>
-<p>PEN PEN LABS &nbsp; / &nbsp; UPDATED DECEMBER 26, 2026</p>
+<p>PEN PEN LABS &nbsp; / &nbsp; UPDATED DECEMBER 28, 2026</p>
 <h1>NEON UPLINK privacy policy</h1>
 <p>Buckleyllc, operating as Pen Pen Labs, publishes NEON UPLINK and is responsible for the player data described here. WindowsXPSux develops the game. This policy covers NEON UPLINK on standalone Meta Quest and the shared features of NEON UPLINK PCVR. The features you see depend on the version, platform and account you use.</p>
 <p class="notice"><strong>Want us to delete your data?</strong> Email <a href="mailto:WindowsXPSux@gmail.com?subject=NEON%20UPLINK%20Data%20Deletion%20Request">WindowsXPSux@gmail.com</a> with the subject <strong>NEON UPLINK Data Deletion Request</strong>. This is free for all players and families worldwide. <a href="#data-deletion">See the steps and exceptions</a>.</p>
@@ -40,14 +40,14 @@ li{margin:.5rem 0}footer{color:var(--dim);font-size:.92rem}
 </header>
 <section id="meta">
 <h2>What we collect from Meta and how we use it</h2>
-<p>NEON UPLINK collects and processes Meta Horizon data when the game checks access, identifies players and shows scores. We receive an ownership check result from Meta to determine whether you can play. The following sections explain each Quest permission, including two that the game does not use.</p>
+<p>NEON UPLINK collects and processes Meta Horizon data when the game checks access, identifies players and shows scores. We receive an ownership check result from Meta to determine whether you can play. On standalone Quest, we request four platform features. The sections below explain the data each provides and why we use it.</p>
 
 <h3 id="user-age">User age group <span>USER_AGE</span></h3>
 <p>Starting in version 0.2.89, standalone Quest requests your Meta account age category at startup and retries if needed. We use the result only to decide which features to enable. A teen or adult result enables multiplayer, squad voice, account names, online rankings and achievements. For a child account or an unknown, pending or failed result, those features stay off. You can still play solo and save progress locally if you pass the ownership check.</p>
 <p>We keep the access decision in memory for the session. We do not ask for a birth date, save the age category to disk or share it with other players.</p>
 
 <h3 id="user-id">User ID <span>USER_ID</span></h3>
-<p>For eligible players, Meta provides a numerical account identifier specific to NEON UPLINK. We compare it with the player IDs Meta returns in leaderboard entries to highlight your own rank and score. We hold your ID in memory. Meta associates scores and achievement progress with the signed-in account. See <a href="#legacy-saves">earlier cross-save versions</a> for the previous use of this ID.</p>
+<p>For eligible players, Meta provides a numerical account identifier specific to NEON UPLINK. The User ID permission also lets the game request your age group and signed-in profile. We compare it with the player IDs Meta returns in leaderboard entries to highlight your own rank and score. We hold your ID in memory. Meta associates scores and achievement progress with the signed-in account. See <a href="#legacy-saves">earlier cross-save versions</a> for the previous use of this ID.</p>
 
 <h3 id="user-profile">User profile <span>USER_PROFILE</span></h3>
 <p>We receive your Meta display name or Oculus username and use up to 18 characters as your callsign. The game keeps it in memory. The Meta software kit can also receive profile image links and online status or session details when Meta includes them in a profile response. The game does not display profile photos or use these extra fields to find matches.</p>
@@ -55,14 +55,8 @@ li{margin:.5rem 0}footer{color:var(--dim);font-size:.92rem}
 <p>Leaderboard names are separate. Even with match sharing off, other players may see your name, score and rank on Global or Friends leaderboards.</p>
 
 <h3 id="friends">Friends <span>FRIENDS</span></h3>
-<p>When you use the Friends filter on a hub or debrief leaderboard, we ask Meta for rankings among eligible friends who play NEON UPLINK. The results can identify which friends have a score and include their app-specific IDs, display names or usernames, scores and ranks. We use them to show up to five leading entries and your own standing, and cache results in memory. We do not download a separate list of friends or use these rankings to send invitations.</p>
+<p>When the Friends filter is active on a hub or debrief leaderboard, we ask Meta for rankings among eligible friends who play NEON UPLINK. The results can identify which friends have a score and include their app-specific IDs, display names or usernames, scores and ranks. We use them to show up to five leading entries and your own standing, and cache results in memory. We do not download a separate list of friends or use these rankings to send invitations.</p>
 <p>We send eligible players’ scores and achievement progress to Meta and store personal bests and achievement progress locally. Meta manages platform rankings and achievements.</p>
-
-<h3 id="invites">Meta Invites <span>INVITES</span></h3>
-<p>NEON UPLINK does not use Meta Invites to find players, send invitations or join matches. We do not request or store a list of invite recipients or invitation records from Meta Invites. Instead, players can share a squad code or use Epic Online Services where available. The game uses the squad code and, for an accepted Epic invitation, the lobby identifier to join the correct squad. See <a href="#multiplayer">online play and voice chat</a>.</p>
-
-<h3 id="device-ban">Device Ban <span>DEVICE_BAN</span></h3>
-<p>We do not use Meta Device Ban. We do not request device identifiers for bans, issue device bans or store Meta ban IDs or ban histories. The Meta ownership check determines whether you own the game. Epic’s device-based login connects you to multiplayer.</p>
 </section>
 <section id="young-players">
 <h2>For young players and families</h2>
@@ -70,11 +64,10 @@ li{margin:.5rem 0}footer{color:var(--dim);font-size:.92rem}
 <p>Playing with other people can reveal your game name, in-game actions and, when the microphone is on, your voice. Other players may be people you do not know. Do not share your real name, address, school or other private information in voice chat. Families can turn off microphone access in device settings.</p>
 <p>On standalone Quest, version 0.2.89 and later checks the account’s <a href="#user-age">age group</a> before allowing social features. PCVR does not use this Quest age check. Microphone permission is a separate device setting.</p>
 <p><strong>Earlier versions.</strong> Versions through 0.2.88 do not include this in-game age check. Do not rely on these versions to restrict social features. For younger players, use solo play, keep microphone access off and use platform supervision controls. A parent or guardian can contact us to ask what information we hold about their child and to request access, correction or deletion. Please do not send a child’s password, identity documents or login codes.</p>
-
 </section>
 <section id="multiplayer">
 <h2>Online play and voice chat</h2>
-<p>For internet multiplayer we use Epic Online Services (EOS). EOS Connect uses a device-based login and service identifiers to connect players without a separate Epic account sign-in. EOS processes connection information, including network addresses and session identifiers. We use lobbies, squad codes, game mode, build and match information to find and join games. Local network games communicate with other devices on that network.</p>
+<p>For internet multiplayer we use Epic Online Services (EOS). EOS Connect uses a device-based login and service identifiers to connect players without a separate Epic account sign-in. EOS processes connection information, including network addresses and session identifiers. We use lobbies, squad codes, game mode, build and match information to find and join games. If you accept an Epic invitation, we use its lobby identifier to connect you to the right squad. Local network games communicate with other devices on that network.</p>
 <p>During a match, the host and connected players exchange game information such as character movement, equipment, health, scores and team status to keep play synchronized. Headset and controller input drives the view and game actions.</p>
 <p>Eligible squads can use voice chat in co-op and 2v2. Quest asks for microphone permission. Voice travels over EOS real-time communications or the local network so teammates can hear you. Squad voice is disabled for 1v1. You can mute your microphone or teammate audio and revoke microphone permission in Quest settings. Pen Pen Labs does not record or archive voice chat. Other people who hear you may remember or record what you say.</p>
 </section>
@@ -92,11 +85,10 @@ li{margin:.5rem 0}footer{color:var(--dim);font-size:.92rem}
 <section id="retention">
 <h2>How long information is kept</h2>
 <p>In-memory profile and leaderboard information can remain available while the game is running. Local saves, run logs and feedback files can remain on your device until erased or app storage is cleared. Local privacy choices remain on the device until app data is cleared. We keep support correspondence as needed to address your request and any related legal obligations. Information held by Meta or Epic for their own services is subject to their respective policies. Contact us about information our providers process on our behalf.</p>
-
 </section>
 <section id="data-deletion">
 <h2>How to request deletion of your data</h2>
-<p>All players and parents or guardians acting for a child can request deletion from any country, free of charge. You do not need to sign into the game.</p>
+<p>All players and parents or guardians acting for a child can request deletion from any country, free of charge. You do not need to sign in to the game. See the instructions below to delete information stored only on your device.</p>
 <ol>
 <li>Email Pen Pen Labs at <a href="mailto:WindowsXPSux@gmail.com?subject=NEON%20UPLINK%20Data%20Deletion%20Request">WindowsXPSux@gmail.com</a> with the subject <strong>NEON UPLINK Data Deletion Request</strong>.</li>
 <li>Tell us whether you play on Quest or PCVR and what you want deleted. You can ask for all personal data we control, including data from Meta Horizon, or specify a record such as a support message. Never send passwords, security codes or login proofs.</li>
