@@ -1,0 +1,15 @@
+NEON UPLINK  /  Media use and credits
+
+Press and creators may use the supplied NEON UPLINK artwork, logos, screenshots and silent gameplay footage in coverage of the game, including monetized reviews, streams and videos. You may cut the gameplay footage and resize images. Keep logos intact and identify concept art and previews accurately.
+
+For edits, use the silent B-roll. Link to or embed the official trailers with their soundtracks intact. Music and other third-party material remain subject to their own licenses. For other uses, contact Pen Pen Labs.
+
+Gameplay was captured in Unreal Engine. Quest previews use the mobile graphics profile on PC. The other gameplay images show the Windows build. The PvP images include bot matches. The clean reel contains cuts between gameplay scenes with the original in-game HUD and no music, sound or promotional text.
+
+Suggested credit
+
+NEON UPLINK © Buckleyllc, operating as Pen Pen Labs. Developed by WindowsXPSux.
+
+For interviews, review keys or other inquiries, email WindowsXPSux@gmail.com with your outlet or channel, a link to your work, the platform you cover and your deadline.
+
+https://windowsxpsux.github.io/Neon-Uplink/press/

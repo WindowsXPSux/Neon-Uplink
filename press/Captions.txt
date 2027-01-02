@@ -1,0 +1,99 @@
+NEON UPLINK  /  Image captions
+
+Gameplay was captured in Unreal Engine. Quest previews use the mobile graphics profile on PC. The other gameplay images show the Windows build. The PvP images include bot matches. The clean reel contains cuts between gameplay scenes with the original in-game HUD and no music, sound or promotional text.
+
+screens/01-operations-hub.png
+Operations Hub  /  Hub  /  2560 × 1440
+Choose a mission at the holo-table.
+
+screens/02-co-op-on-kepler-442b.png
+Co-op on Kepler-442b  /  Campaign  /  1920 × 1080
+Two players defend the crash site.
+
+screens/03-vectra-9.png
+Vectra-9  /  Campaign  /  2560 × 1440
+A containment field inside the frozen cathedral.
+
+screens/04-helios-x.png
+Helios-X  /  Campaign  /  2560 × 1440
+A firefight in the red dunes.
+
+screens/05-noxis-7.png
+Noxis-7  /  Campaign  /  2560 × 1440
+Signal relays in a forest of webs.
+
+screens/06-vulcan-omega.png
+Vulcan-Omega  /  Campaign  /  2560 × 1440
+The Worldbreaker rises over the caldera.
+
+screens/07-nightfall.png
+Nightfall  /  PvP  /  2560 × 1440
+A rooftop duel in the neon district.
+
+screens/08-squad-arena.png
+Squad arena  /  PvP  /  2560 × 1440
+A 2v2 match on the crystal court.
+
+screens/09-inverted-city.png
+Inverted City  /  PvP  /  2560 × 1440
+Cover and elevated lanes in the city arena.
+
+screens/10-weapon-evolution.png
+Weapon evolution  /  Gear  /  1600 × 927
+An upgraded weapon fires into the swarm.
+
+screens/11-gadget-unlock.png
+Gadget unlock  /  Gear  /  1600 × 927
+The Singularity Vortex joins the gadget collection.
+
+screens/12-mid-run-upgrades.png
+Mid-run upgrades  /  Gear  /  1600 × 927
+Choose one of three upgrade cards.
+
+screens/13-kepler-442b.png
+Kepler-442b  /  Campaign  /  1920 × 1080
+A close encounter under the canopy.
+
+screens/14-ice-fields.png
+Ice fields  /  Campaign  /  1920 × 1080
+An approach through the spires of Vectra-9.
+
+screens/15-noxis-7-outpost.png
+Noxis-7 outpost  /  Campaign  /  2560 × 1440
+First-person combat under the alien canopy.
+
+screens/16-pen-pen.png
+Pen Pen  /  Hub  /  1600 × 927
+The ginger cat who lives in the Operations Hub.
+
+screens/17-cathedral.png
+Cathedral  /  Quest preview  /  2560 × 1440
+A Warden encounter on Vectra-9.
+
+screens/18-worldbreaker.png
+Worldbreaker  /  Quest preview  /  2560 × 1440
+The Warden of Vulcan-Omega.
+
+brand/wordmark.png
+NEON UPLINK logo  /  3600 × 900
+
+brand/icon.png
+Game icon  /  1024 × 1024
+
+brand/publisher.png
+Pen Pen Labs  /  1254 × 1254
+
+brand/landscape.png
+Landscape cover  /  2560 × 1440
+
+brand/portrait.png
+Portrait cover  /  1008 × 1440
+
+brand/square.png
+Square cover  /  1440 × 1440
+
+brand/banner.png
+Wide banner  /  3000 × 900
+
+brand/key-art.png
+Key art without text  /  2560 × 1440
