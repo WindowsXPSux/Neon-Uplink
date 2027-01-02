@@ -39,5 +39,6 @@ Quest   https://www.meta.com/experiences/neon-uplink/1693582025536221/
 PCVR    https://www.meta.com/experiences/pcvr/neon-uplink-pcvr/1702255594668864/
 Site    https://windowsxpsux.github.io/Neon-Uplink/
 Press   https://windowsxpsux.github.io/Neon-Uplink/press/
+Discord https://discord.gg/jKnREcRYkN
 
 NEON UPLINK © Buckleyllc, operating as Pen Pen Labs. Developed by WindowsXPSux.
